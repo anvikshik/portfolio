@@ -1,6 +1,4 @@
-import { useEffect } from 'react'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
-import CustomCursor from './components/effects/CustomCursor'
 import RadialSpotlight from './components/effects/RadialSpotlight'
 import Nav from './components/layout/Nav'
 import Hero from './components/sections/Hero'
@@ -23,8 +21,7 @@ export default function App() {
         position: 'relative',
       }}
     >
-      {/* Global visual effects */}
-      <CustomCursor />
+      {/* Subtle ambient spotlight */}
       <RadialSpotlight />
 
       {/* Navigation */}
@@ -36,7 +33,7 @@ export default function App() {
         <MetricsDashboard />
         <ExperienceArchive />
         <TechMatrix />
-        {/* <SystemVisualization /> */}
+        <SystemVisualization />
         <ContactTerminal />
       </main>
     </div>

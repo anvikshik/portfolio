@@ -2,27 +2,26 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import resumePdf from '../../assets/Anvikshik_Resume.pdf'
 
+const EMAIL = 'anvikchauhan@gmail.com'
+
 const terminalLines = [
-  { text: '> initializing profile loader...', delay: 0, color: 'rgba(255,255,255,0.4)' },
-  // { text: '> distributed systems engineer profile loaded', delay: 600, color: '#72FFB2' },
-  // { text: '> infrastructure optimization specialization verified', delay: 1200, color: '#72FFB2' },
-  // { text: '> backend architecture node synchronized', delay: 1800, color: '#72FFB2' },
-  { text: '─'.repeat(48), delay: 2400, color: 'rgba(255,255,255,0.1)' },
-  { text: '> CONTACT VECTOR', delay: 2700, color: '#D4C29D' },
-  { text: '  email: anvikchauhan@gmail.com', delay: 3000, color: '#F5F5F5', link: 'mailto:anvikchauhan@gmail.com' },
-  { text: '  linkedin: linkedin.com/in/anvikshik', delay: 3400, color: '#7DE2FF', link: 'https://linkedin.com/in/anvikshik' },
-  { text: '  resume: VIEW / DOWNLOAD RESUME', delay: 3750, color: '#72FFB2', link: resumePdf },
-  { text: '─'.repeat(48), delay: 3900, color: 'rgba(255,255,255,0.1)' },
-  { text: '> STATUS', delay: 4200, color: '#D4C29D' },
-  { text: '  availability: OPEN FOR ENGINEERING OPPORTUNITIES', delay: 4600, color: '#72FFB2' },
-  // { text: '  clearance: FULLSTACK ENGINEER | OPEN TO NEW BEGINNINGS', delay: 5000, color: 'rgba(255,255,255,0.5)' },
-  { text: '  timezone: UTC+05:30 // JAIPUR, INDIA', delay: 5400, color: 'rgba(255,255,255,0.4)' },
-  { text: '─'.repeat(48), delay: 5900, color: 'rgba(255,255,255,0.1)' },
-  // { text: '> awaiting_connection...', delay: 6200, color: 'rgba(255,255,255,0.3)' },
+  { text: '> initializing contact_node...', delay: 0, color: 'rgba(255,255,255,0.62)' },
+  { text: '─'.repeat(48), delay: 120, color: 'rgba(255,255,255,0.14)' },
+  { text: '> CONTACT VECTOR', delay: 220, color: '#D4C29D' },
+  { text: `  email: ${EMAIL}`, delay: 320, color: '#F5F5F5', link: `mailto:${EMAIL}`, copyValue: EMAIL },
+  { text: '  github: github.com/anvikshik', delay: 420, color: '#B58CFF', link: 'https://github.com/anvikshik' },
+  { text: '  linkedin: linkedin.com/in/anvikshik', delay: 520, color: '#7DE2FF', link: 'https://linkedin.com/in/anvikshik' },
+  { text: '  resume: VIEW / DOWNLOAD RESUME', delay: 620, color: '#72FFB2', link: resumePdf },
+  { text: '─'.repeat(48), delay: 720, color: 'rgba(255,255,255,0.14)' },
+  { text: '> STATUS', delay: 800, color: '#D4C29D' },
+  { text: '  availability: OPEN FOR ENGINEERING OPPORTUNITIES', delay: 900, color: '#72FFB2' },
+  { text: '  timezone: UTC+05:30 // JAIPUR, INDIA', delay: 1000, color: 'rgba(255,255,255,0.68)' },
+  { text: '─'.repeat(48), delay: 1080, color: 'rgba(255,255,255,0.14)' },
 ]
 
 function TerminalLine({ line, started }) {
   const [visible, setVisible] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     if (!started) return
@@ -32,62 +31,92 @@ function TerminalLine({ line, started }) {
 
   if (!visible) return null
 
-  const content = (
+  const handleCopy = async (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    try {
+      await navigator.clipboard.writeText(line.copyValue)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // ignore clipboard errors
+    }
+  }
+
+  const lineStyle = {
+    fontSize: '0.84rem',
+    lineHeight: 1.9,
+    color: line.color,
+    letterSpacing: '0.03em',
+    wordBreak: 'break-word',
+  }
+
+  if (line.link) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, x: -8 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.25 }}
+        style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}
+      >
+        <a
+          href={line.link}
+          target={line.link.startsWith('mailto:') ? undefined : '_blank'}
+          rel={line.link.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+          className="font-mono"
+          style={{ ...lineStyle, textDecoration: 'none', transition: 'opacity 0.2s' }}
+          onMouseEnter={e => e.currentTarget.style.opacity = '0.75'}
+          onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+        >
+          {line.text}
+        </a>
+
+        {line.copyValue && (
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="font-mono"
+            style={{
+              fontSize: '0.68rem',
+              letterSpacing: '0.08em',
+              padding: '2px 8px',
+              border: `1px solid ${copied ? '#72FFB2' : 'rgba(255,255,255,0.2)'}`,
+              backgroundColor: copied ? 'rgba(114,255,178,0.1)' : 'rgba(255,255,255,0.03)',
+              color: copied ? '#72FFB2' : 'rgba(255,255,255,0.75)',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            {copied ? 'COPIED ✓' : 'COPY'}
+          </button>
+        )}
+      </motion.div>
+    )
+  }
+
+  return (
     <motion.div
-      initial={{ opacity: 0, x: -10 }}
+      initial={{ opacity: 0, x: -8 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.25 }}
       className="font-mono"
-      style={{
-        fontSize: '0.75rem',
-        lineHeight: '1.8',
-        color: line.color,
-        letterSpacing: '0.04em',
-        whiteSpace: 'nowrap',
-        overflow: 'hidden',
-        textOverflow: 'ellipsis',
-      }}
+      style={lineStyle}
     >
       {line.text}
     </motion.div>
   )
-
-  if (line.link) {
-    return (
-      <a
-        href={line.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{ display: 'block', textDecoration: 'none' }}
-        onMouseEnter={e => e.currentTarget.style.opacity = '0.7'}
-        onMouseLeave={e => e.currentTarget.style.opacity = '1'}
-      >
-        {content}
-      </a>
-    )
-  }
-
-  return content
 }
 
 export default function ContactTerminal() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.3 })
-  const [started, setStarted] = useState(false)
+  const inView = useInView(ref, { once: true, amount: 0.2 })
   const headingRef = useRef(null)
   const headingInView = useInView(headingRef, { once: true, amount: 0.3 })
-
-  useEffect(() => {
-    if (inView && !started) {
-      setStarted(true)
-    }
-  }, [inView, started])
 
   return (
     <section
       id="contact"
       className="section-base"
-      // style={{ backgroundColor: '#111114' }}
     >
       <div className="section-divider" />
 
@@ -103,7 +132,7 @@ export default function ContactTerminal() {
       }} />
 
       <div className="site-container">
-        <div ref={headingRef} style={{ marginBottom: '4rem' }}>
+        <div ref={headingRef} style={{ marginBottom: '3.25rem' }}>
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={headingInView ? { opacity: 1, x: 0 } : {}}
@@ -128,7 +157,7 @@ export default function ContactTerminal() {
             }}
           >
             CONTACT<br />
-            <span style={{ color: 'transparent', WebkitTextStroke: '1px rgba(245,245,245,0.3)' }}>
+            <span style={{ color: 'transparent', WebkitTextStroke: '1px rgba(245,245,245,0.38)' }}>
               TERMINAL
             </span>
           </motion.h2>
@@ -136,22 +165,22 @@ export default function ContactTerminal() {
 
         {/* Terminal window */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           style={{
-            maxWidth: 720,
-            border: '1px solid rgba(255,255,255,0.08)',
+            maxWidth: 740,
+            border: '1px solid rgba(255,255,255,0.1)',
             backgroundColor: '#0A0A0D',
             position: 'relative',
             overflow: 'hidden',
           }}
         >
-          {/* Scanline effect */}
+          {/* Subtle scanline effect */}
           <div style={{
             position: 'absolute', inset: 0,
-            background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px)',
+            background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px)',
             pointerEvents: 'none',
             zIndex: 5,
           }} />
@@ -165,22 +194,22 @@ export default function ContactTerminal() {
           {/* Terminal header bar */}
           <div style={{
             padding: '12px 16px',
-            borderBottom: '1px solid rgba(255,255,255,0.05)',
+            borderBottom: '1px solid rgba(255,255,255,0.08)',
             display: 'flex',
             alignItems: 'center',
             gap: 8,
             backgroundColor: '#0D0D11',
           }}>
-            <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: 'rgba(255,80,80,0.6)' }} />
-            <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: 'rgba(255,180,0,0.5)' }} />
-            <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: 'rgba(114,255,178,0.5)' }} />
+            <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: 'rgba(255,80,80,0.7)' }} />
+            <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: 'rgba(255,180,0,0.65)' }} />
+            <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: 'rgba(114,255,178,0.65)' }} />
             <span className="font-mono" style={{
-              fontSize: '0.6rem',
-              // color: 'rgba(255,255,255,0.2)',
-              letterSpacing: '0.1em',
+              fontSize: '0.7rem',
+              color: 'rgba(255,255,255,0.65)',
+              letterSpacing: '0.08em',
               marginLeft: 8,
             }}>
-              PROFILE:// ANVIKSHIK PRATP SINGH CHAUHAN
+              PROFILE:// ANVIKSHIK PRATAP SINGH CHAUHAN
             </span>
           </div>
 
@@ -190,20 +219,23 @@ export default function ContactTerminal() {
             style={{ padding: '24px 24px 28px', minHeight: 300, position: 'relative', zIndex: 1 }}
           >
             {terminalLines.map((line, i) => (
-              <TerminalLine key={i} line={line} started={started} />
+              <TerminalLine key={i} line={line} started={inView} />
             ))}
 
             {/* Blinking cursor */}
-            {/* {started && (
-              <div className="font-mono flex items-center gap-1" style={{
-                fontSize: '0.75rem',
-                color: 'rgba(255,255,255,0.4)',
-                marginTop: 4,
+            {inView && (
+              <div className="font-mono" style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                fontSize: '0.84rem',
+                color: 'rgba(255,255,255,0.65)',
+                marginTop: 6,
               }}>
                 <span>{'>'}</span>
                 <div className="terminal-cursor" />
               </div>
-            )} */}
+            )}
           </div>
         </motion.div>
 
@@ -212,11 +244,11 @@ export default function ContactTerminal() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="mt-12 flex items-center gap-4"
+          transition={{ delay: 0.3 }}
+          style={{ marginTop: '3rem', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}
         >
           <span className="text-mono-label">SOFTWARE ENGINEER // FRONTEND-BACKEND-INFRA</span>
-          <div style={{ flex: 1, height: 1, background: 'linear-gradient(90deg, rgba(255,255,255,0.06), transparent)' }} />
+          <div style={{ flex: 1, minWidth: 40, height: 1, background: 'linear-gradient(90deg, rgba(255,255,255,0.1), transparent)' }} />
           <span className="text-mono-label">© 2026 ANVIKSHIK PRATAP SINGH CHAUHAN</span>
         </motion.div>
       </div>

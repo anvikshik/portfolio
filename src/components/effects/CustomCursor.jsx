@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 
 export default function CustomCursor() {
@@ -100,22 +100,18 @@ export default function CustomCursor() {
             }}
           />
           {/* Crosshair lines */}
-          {true && (
-            <>
-              <div style={{
-                position: 'absolute', top: '50%', left: '50%',
-                transform: 'translate(-50%, -50%)',
-                width: 16, height: 1,
-                backgroundColor: 'rgba(212,194,157,0.4)',
-              }} />
-              <div style={{
-                position: 'absolute', top: '50%', left: '50%',
-                transform: 'translate(-50%, -50%)',
-                width: 1, height: 16,
-                backgroundColor: 'rgba(212,194,157,0.4)',
-              }} />
-            </>
-          )}
+          <div style={{
+            position: 'absolute', top: '50%', left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 16, height: 1,
+            backgroundColor: 'rgba(212,194,157,0.4)',
+          }} />
+          <div style={{
+            position: 'absolute', top: '50%', left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 1, height: 16,
+            backgroundColor: 'rgba(212,194,157,0.4)',
+          }} />
         </div>
       </motion.div>
     </>

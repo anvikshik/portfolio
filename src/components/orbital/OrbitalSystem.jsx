@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 
 export default function OrbitalSystem() {
   const svgRef = useRef(null)
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center" style={{ minHeight: 640 }}>
+    <div className="relative w-full h-full flex items-center justify-center" style={{ minHeight: 560 }}>
       {/* Atmospheric glow */}
       <div
         className="absolute inset-0 flex items-center justify-center pointer-events-none"
@@ -24,7 +24,7 @@ export default function OrbitalSystem() {
         viewBox="0 0 600 600"
         width="100%"
         height="100%"
-        style={{ maxWidth: 640, position: 'relative', zIndex: 1, overflow: 'visible' }}
+        style={{ maxWidth: 600, position: 'relative', zIndex: 1, overflow: 'visible' }}
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -32,6 +32,13 @@ export default function OrbitalSystem() {
           <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#7DE2FF" stopOpacity="0" />
             <stop offset="100%" stopColor="#7DE2FF" stopOpacity="0.25" />
+          </linearGradient>
+
+          {/* Scanline gradient */}
+          <linearGradient id="scanlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#7DE2FF" stopOpacity="0" />
+            <stop offset="50%" stopColor="#7DE2FF" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#7DE2FF" stopOpacity="0" />
           </linearGradient>
 
           {/* Glow filter */}
@@ -219,30 +226,30 @@ export default function OrbitalSystem() {
 
         {/* ─── TELEMETRY LABELS ─── */}
         {/* Coordinate labels */}
-        <text x={62} y={148} fill="rgba(255,255,255,0.2)" fontSize={6} fontFamily="IBM Plex Mono">
-          LAT: 28.5°N
+        <text x={62} y={148} fill="rgba(255,255,255,0.35)" fontSize={6.5} fontFamily="IBM Plex Mono">
+          LAT: 26.9°N
         </text>
-        <text x={62} y={156} fill="rgba(255,255,255,0.2)" fontSize={6} fontFamily="IBM Plex Mono">
-          LON: 77.1°E
+        <text x={62} y={158} fill="rgba(255,255,255,0.35)" fontSize={6.5} fontFamily="IBM Plex Mono">
+          LON: 75.8°E
         </text>
 
-        <text x={410} y={148} fill="rgba(255,255,255,0.2)" fontSize={6} fontFamily="IBM Plex Mono" textAnchor="end">
+        <text x={410} y={148} fill="rgba(255,255,255,0.35)" fontSize={6.5} fontFamily="IBM Plex Mono" textAnchor="end">
           ALT: 550KM
         </text>
-        <text x={410} y={156} fill="rgba(255,255,255,0.2)" fontSize={6} fontFamily="IBM Plex Mono" textAnchor="end">
+        <text x={410} y={158} fill="rgba(255,255,255,0.35)" fontSize={6.5} fontFamily="IBM Plex Mono" textAnchor="end">
           INC: 53.0°
         </text>
 
         {/* Bottom labels */}
-        <text x={300} y={490} fill="rgba(255,255,255,0.15)" fontSize={6} fontFamily="IBM Plex Mono" textAnchor="middle">
+        <text x={300} y={490} fill="rgba(255,255,255,0.3)" fontSize={6.5} fontFamily="IBM Plex Mono" textAnchor="middle">
           ORBITAL-SYSTEM v2.1.4 // TELEMETRY ACTIVE
         </text>
 
         {/* Left side vertical label */}
         <text
           x={38} y={300}
-          fill="rgba(212,194,157,0.25)"
-          fontSize={6}
+          fill="rgba(212,194,157,0.35)"
+          fontSize={6.5}
           fontFamily="IBM Plex Mono"
           textAnchor="middle"
           transform="rotate(-90, 38, 300)"
@@ -272,22 +279,22 @@ export default function OrbitalSystem() {
         <path d="M 550 550 L 550 530 M 550 550 L 530 550" stroke="rgba(212,194,157,0.25)" strokeWidth={1} fill="none" />
 
         {/* ID badge */}
-        <rect x={50} y={52} width={60} height={12} fill="none" stroke="rgba(212,194,157,0.15)" strokeWidth={0.5} />
-        <text x={55} y={61} fill="rgba(212,194,157,0.5)" fontSize={5.5} fontFamily="IBM Plex Mono">
+        <rect x={50} y={52} width={60} height={12} fill="none" stroke="rgba(212,194,157,0.2)" strokeWidth={0.5} />
+        <text x={55} y={61} fill="rgba(212,194,157,0.65)" fontSize={5.5} fontFamily="IBM Plex Mono">
           ID: RDS-CORE-01
         </text>
 
         {/* Status badge */}
-        <rect x={490} y={52} width={58} height={12} fill="rgba(114,255,178,0.05)" stroke="rgba(114,255,178,0.2)" strokeWidth={0.5} />
+        <rect x={490} y={52} width={58} height={12} fill="rgba(114,255,178,0.05)" stroke="rgba(114,255,178,0.25)" strokeWidth={0.5} />
         <circle cx={494} cy={58} r={2} fill="#72FFB2" style={{ animation: 'node-pulse 1.5s ease-in-out infinite' }} />
-        <text x={498} y={61} fill="rgba(114,255,178,0.7)" fontSize={5.5} fontFamily="IBM Plex Mono">
+        <text x={498} y={61} fill="rgba(114,255,178,0.8)" fontSize={5.5} fontFamily="IBM Plex Mono">
           ONLINE
         </text>
 
         {/* Scan sweep across full SVG */}
         <rect
           x={0} y={0} width={600} height={2}
-          fill="linear-gradient(90deg, transparent, rgba(125,226,255,0.3), transparent)"
+          fill="url(#scanlineGrad)"
           style={{ animation: 'scanline-y 6s linear infinite', opacity: 0.5 }}
         />
       </svg>

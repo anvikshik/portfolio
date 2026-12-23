@@ -71,14 +71,12 @@ function ExperienceEntry({ exp, index }) {
 
       {/* Entry card */}
       <div
-        onClick={() => setExpanded(!expanded)}
-        data-cursor="hover"
         style={{
           padding: '24px',
           background: expanded ? 'rgba(255,255,255,0.03)' : '#111114',
           border: '1px solid',
-          borderColor: expanded ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.05)',
-          cursor: 'none', transition: 'all 0.4s ease',
+          borderColor: expanded ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.07)',
+          transition: 'all 0.35s ease',
           position: 'relative', overflow: 'hidden',
         }}
       >
@@ -98,17 +96,17 @@ function ExperienceEntry({ exp, index }) {
         }}>
           <div>
             {/* Mission ID + status */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
               <span className="font-mono" style={{
-                fontSize: '0.58rem', letterSpacing: '0.14em',
+                fontSize: '0.7rem', letterSpacing: '0.12em', color: 'rgba(255,255,255,0.6)',
               }}>
                 EXPERIENCE LOG // {exp.id}
               </span>
               <span style={{
-                fontFamily: 'IBM Plex Mono', fontSize: '0.55rem',
-                padding: '2px 6px',
-                border: `1px solid ${exp.status === 'ACTIVE' ? 'rgba(114,255,178,0.3)' : 'rgba(255,255,255,0.1)'}`,
-                color: exp.status === 'ACTIVE' ? '#72FFB2' : 'rgba(255,255,255,0.3)',
+                fontFamily: 'IBM Plex Mono', fontSize: '0.68rem',
+                padding: '2px 8px',
+                border: `1px solid ${exp.status === 'ACTIVE' ? 'rgba(114,255,178,0.4)' : 'rgba(255,255,255,0.2)'}`,
+                color: exp.status === 'ACTIVE' ? '#72FFB2' : 'rgba(255,255,255,0.65)',
                 letterSpacing: '0.1em',
               }}>
                 {exp.status}
@@ -117,26 +115,26 @@ function ExperienceEntry({ exp, index }) {
 
             {/* Company */}
             <h3 className="font-grotesk" style={{
-              fontSize: 'clamp(1.2rem, 2.5vw, 1.8rem)',
+              fontSize: 'clamp(1.25rem, 2.5vw, 1.8rem)',
               fontWeight: 700, letterSpacing: '-0.02em',
-              color: '#F5F5F5', lineHeight: 1.1, marginBottom: 4,
+              color: '#F5F5F5', lineHeight: 1.15, marginBottom: 4,
             }}>
               {exp.company}
             </h3>
-            <p className="font-inter" style={{ fontSize: '0.8rem', color: '#D4C29D', letterSpacing: '0.02em' }}>
+            <p className="font-inter" style={{ fontSize: '0.9rem', color: '#D4C29D', letterSpacing: '0.02em' }}>
               {exp.role}
             </p>
           </div>
 
           {/* Meta right */}
-          <div style={{ textAlign: 'right', minWidth: 140 }}>
-            <div className="font-mono" style={{ fontSize: '0.62rem', color: 'rgba(255,255,255,0.3)', letterSpacing: '0.06em', marginBottom: 4 }}>
+          <div className="exp-meta">
+            <div className="font-mono" style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.72)', letterSpacing: '0.05em', marginBottom: 4 }}>
               {exp.period}
             </div>
-            <div className="font-mono" style={{ fontSize: '0.55rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '0.08em', marginBottom: 2 }}>
+            <div className="font-mono" style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.52)', letterSpacing: '0.08em', marginBottom: 2 }}>
               CLASS: {exp.systemClass}
             </div>
-            <div className="font-mono" style={{ fontSize: '0.55rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '0.08em' }}>
+            <div className="font-mono" style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.52)', letterSpacing: '0.08em' }}>
               {exp.location}
             </div>
           </div>
@@ -145,7 +143,7 @@ function ExperienceEntry({ exp, index }) {
         {/* Separator */}
         <div style={{
           height: 1,
-          background: 'linear-gradient(90deg, rgba(255,255,255,0.06), transparent)',
+          background: 'linear-gradient(90deg, rgba(255,255,255,0.08), transparent)',
           marginBottom: expanded ? 20 : 0,
         }} />
 
@@ -153,7 +151,7 @@ function ExperienceEntry({ exp, index }) {
         <motion.div
           initial={false}
           animate={{ height: expanded ? 'auto' : 0, opacity: expanded ? 1 : 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           style={{ overflow: 'hidden' }}
         >
           <div style={{ paddingTop: 4 }}>
@@ -162,18 +160,18 @@ function ExperienceEntry({ exp, index }) {
                 key={item.code}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: expanded ? 1 : 0, x: expanded ? 0 : -10 }}
-                transition={{ delay: expanded ? i * 0.05 : 0, duration: 0.4 }}
-                style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '0.75rem' }}
+                transition={{ delay: expanded ? i * 0.03 : 0, duration: 0.35 }}
+                style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem', marginBottom: '0.85rem' }}
               >
                 <span className="font-mono" style={{
-                  fontSize: '0.55rem', color: 'rgba(125,226,255,0.5)',
-                  letterSpacing: '0.08em', paddingTop: 2,
-                  minWidth: 60, flexShrink: 0,
+                  fontSize: '0.68rem', color: 'rgba(125,226,255,0.8)',
+                  letterSpacing: '0.06em', paddingTop: 3,
+                  minWidth: 74, flexShrink: 0,
                 }}>
                   [{item.code}]
                 </span>
                 <span className="font-inter" style={{
-                  fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)', lineHeight: 1.5,
+                  fontSize: '0.88rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.6,
                 }}>
                   {item.text}
                 </span>
@@ -182,14 +180,24 @@ function ExperienceEntry({ exp, index }) {
           </div>
         </motion.div>
 
-        {/* Expand toggle */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '1rem' }}>
-          <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.04)' }} />
-          <span className="font-mono" style={{ fontSize: '0.55rem', color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}>
-            {expanded ? 'COLLAPSE LOG' : `VIEW ${exp.achievements.length} ENTRIES`}
+        {/* Dedicated accessible expand toggle */}
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+          style={{
+            display: 'flex', alignItems: 'center', gap: '0.75rem',
+            marginTop: '1rem', width: '100%',
+            background: 'none', border: 'none', padding: '4px 0',
+            cursor: 'pointer',
+          }}
+        >
+          <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.08)' }} />
+          <span className="font-mono" style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.6)', letterSpacing: '0.1em' }}>
+            {expanded ? 'COLLAPSE LOG ↑' : `VIEW ${exp.achievements.length} ENTRIES ↓`}
           </span>
-          <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.04)' }} />
-        </div>
+          <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.08)' }} />
+        </button>
       </div>
     </motion.div>
   )
@@ -209,7 +217,7 @@ export default function ExperienceArchive() {
 
       <div className="site-container">
         {/* Header */}
-        <div ref={headingRef} style={{ marginBottom: '4rem' }}>
+        <div ref={headingRef} style={{ marginBottom: '3.25rem' }}>
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -228,11 +236,11 @@ export default function ExperienceArchive() {
             style={{
               fontSize: 'clamp(2rem, 4vw, 3.5rem)',
               fontWeight: 700, letterSpacing: '-0.03em',
-              color: '#F5F5F5', lineHeight: 1, marginBottom: '0.5rem',
+              color: '#F5F5F5', lineHeight: 1, marginBottom: '0.75rem',
             }}
           >
             EXPERIENCE<br />
-            <span style={{ color: 'transparent', WebkitTextStroke: '1px rgba(245,245,245,0.3)' }}>
+            <span style={{ color: 'transparent', WebkitTextStroke: '1px rgba(245,245,245,0.38)' }}>
               LOGS
             </span>
           </motion.h2>
@@ -242,9 +250,9 @@ export default function ExperienceArchive() {
             animate={inView ? { opacity: 1 } : {}}
             transition={{ delay: 0.3 }}
             className="font-mono"
-            style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.25)', letterSpacing: '0.1em' }}
+            style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.55)', letterSpacing: '0.1em' }}
           >
-            CLASSIFIED // ENGINEERING RECORDS
+            PRODUCTION // ENGINEERING RECORDS
           </motion.p>
         </div>
 
@@ -270,6 +278,18 @@ export default function ExperienceArchive() {
           </div>
         </div>
       </div>
+
+      <style>{`
+        .exp-meta {
+          text-align: left;
+          min-width: 140px;
+        }
+        @media (min-width: 640px) {
+          .exp-meta {
+            text-align: right;
+          }
+        }
+      `}</style>
     </section>
   )
 }

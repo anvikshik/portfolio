@@ -31,17 +31,19 @@
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 2.5rem;
   align-items: center;
-  min-height: 100vh;
-  padding-top: 7rem;
-  padding-bottom: 4rem;
+  padding-top: 6.5rem;
+  padding-bottom: 4.5rem;
 }
 
 @media (min-width: 1024px) {
   .hero-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.5rem;
+    min-height: 100vh;
+    padding-top: 6rem;
+    padding-bottom: 4rem;
   }
 }
 
@@ -84,7 +86,8 @@
   --color-surface: #111114;
   --color-surface-2: #18181C;
   --color-text: #F5F5F5;
-  --color-muted: rgba(255,255,255,0.45);
+  --color-muted: rgba(255,255,255,0.65);
+  --color-subtle: rgba(255,255,255,0.48);
   --color-accent: #D4C29D;
   --color-cyan: #7DE2FF;
   --color-purple: #B58CFF;
@@ -115,23 +118,17 @@ body {
   color: var(--color-text);
   font-family: var(--font-inter);
   overflow-x: hidden;
-  cursor: none;
-}
-
-/* Hide default cursor globally */
-*, *::after, *::before {
-  cursor: none !important;
 }
 
 /* ─── Scrollbar ─── */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 5px;
 }
 ::-webkit-scrollbar-track {
   background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 194, 157, 0.3);
+  background: rgba(212, 194, 157, 0.35);
   border-radius: 2px;
 }
 
@@ -141,16 +138,16 @@ body {
 .font-inter { font-family: var(--font-inter); }
 
 .text-display-1 {
-  font-size: clamp(4rem, 10vw, 10rem);
-  line-height: 0.88;
+  font-size: clamp(2.85rem, 5.8vw, 5.5rem);
+  line-height: 0.92;
   letter-spacing: -0.04em;
   font-family: var(--font-grotesk);
   font-weight: 700;
 }
 
 .text-display-2 {
-  font-size: clamp(2.5rem, 6vw, 5.5rem);
-  line-height: 0.92;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 0.95;
   letter-spacing: -0.03em;
   font-family: var(--font-grotesk);
   font-weight: 700;
@@ -158,16 +155,16 @@ body {
 
 .text-mono-label {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
 
 .text-mono-sm {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
 }
 
 /* ─── Scanlines Overlay ─── */
@@ -203,7 +200,7 @@ body {
   background-size: 256px 256px;
   pointer-events: none;
   z-index: 999;
-  opacity: 0.4;
+  opacity: 0.2;
   mix-blend-mode: overlay;
 }
 
@@ -411,8 +408,8 @@ body {
 /* ─── Section label decorators ─── */
 .section-label {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-muted);
   display: flex;
@@ -426,4 +423,15 @@ body {
   width: 24px;
   height: 1px;
   background: var(--color-muted);
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .chroma-text,
+  .sweep-highlight::after,
+  .status-dot,
+  .data-flow-line,
+  .terminal-cursor {
+    animation: none !important;
+  }
 }

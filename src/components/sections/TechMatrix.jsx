@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 const techNodes = [
@@ -24,16 +24,30 @@ const techNodes = [
   { id: 'githubactions', label: 'GitHub Actions', category: 'DEVOPS', color: '#7DE2FF' },
   { id: 'git',        label: 'Git / Version Control', category: 'DEVOPS', color: '#D4C29D' },
   { id: 'linux',      label: 'Linux Systems', category: 'DEVOPS',   color: '#B58CFF' },
+  { id: 'jwt',        label: 'JWT Auth',    category: 'SECURITY', color: '#D4C29D' },
+  { id: 'oauth',      label: 'OAuth 2.0',   category: 'SECURITY', color: '#7DE2FF' },
+  { id: 'rbac',       label: 'RBAC',        category: 'SECURITY', color: '#72FFB2' },
+  { id: 'ratelimit',  label: 'API Rate Limiting', category: 'SECURITY', color: '#B58CFF' },
 ]
 
 const categoryColors = {
-  RUNTIME: '#72FFB2', DATA: '#7DE2FF',
-  INFRA: '#D4C29D', FRONTEND: '#B58CFF', DEVOPS: '#72FFB2',
+  RUNTIME: '#72FFB2',
+  DATA: '#7DE2FF',
+  INFRA: '#D4C29D',
+  FRONTEND: '#B58CFF',
+  DEVOPS: '#72FFB2',
+  SECURITY: '#7DE2FF',
 }
 
 export default function TechMatrix() {
   const headingRef = useRef(null)
   const inView = useInView(headingRef, { once: true, amount: 0.3 })
+  const [activeCategory, setActiveCategory] = useState('ALL')
+
+  const categories = Object.keys(categoryColors)
+  const visibleCategories = activeCategory === 'ALL'
+    ? categories
+    : categories.filter((c) => c === activeCategory)
 
   return (
     <section
@@ -53,7 +67,7 @@ export default function TechMatrix() {
 
       <div className="site-container" style={{ position: 'relative', zIndex: 1 }}>
         {/* Header */}
-        <div ref={headingRef} style={{ marginBottom: '3rem' }}>
+        <div ref={headingRef} style={{ marginBottom: '2.75rem' }}>
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -64,7 +78,7 @@ export default function TechMatrix() {
             INFRASTRUCTURE MATRIX
           </motion.div>
 
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.25rem' }}>
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -77,46 +91,65 @@ export default function TechMatrix() {
               }}
             >
               TECH<br />
-              <span style={{ color: 'transparent', WebkitTextStroke: '1px rgba(245,245,245,0.3)' }}>
+              <span style={{ color: 'transparent', WebkitTextStroke: '1px rgba(245,245,245,0.38)' }}>
                 STACK
               </span>
             </motion.h2>
 
-            {/* Legend */}
+            {/* Interactive Category Filter */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
-              transition={{ delay: 0.4 }}
-              style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}
+              transition={{ delay: 0.3 }}
+              style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}
             >
-              {Object.entries(categoryColors).map(([cat, color]) => (
-                <div key={cat} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <div style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: color }} />
-                  <span className="font-mono" style={{ fontSize: '0.55rem', color: 'rgba(255,255,255,0.3)', letterSpacing: '0.1em' }}>
+              {['ALL', ...categories].map((cat) => {
+                const isSelected = activeCategory === cat
+                const dotColor = categoryColors[cat] || '#D4C29D'
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className="font-mono"
+                    style={{
+                      display: 'flex', alignItems: 'center', gap: '0.4rem',
+                      padding: '5px 10px',
+                      fontSize: '0.68rem',
+                      letterSpacing: '0.08em',
+                      cursor: 'pointer',
+                      border: `1px solid ${isSelected ? dotColor : 'rgba(255,255,255,0.12)'}`,
+                      backgroundColor: isSelected ? 'rgba(255,255,255,0.06)' : 'transparent',
+                      color: isSelected ? '#F5F5F5' : 'rgba(255,255,255,0.62)',
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    {cat !== 'ALL' && (
+                      <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: dotColor }} />
+                    )}
                     {cat}
-                  </span>
-                </div>
-              ))}
+                  </button>
+                )
+              })}
             </motion.div>
           </div>
         </div>
 
         {/* Matrix Grid Layout */}
-        <div className="tech-matrix-grid">
-          {Object.keys(categoryColors).map((cat, i) => {
+        <div className={activeCategory === 'ALL' ? 'tech-matrix-grid' : 'tech-matrix-single'}>
+          {visibleCategories.map((cat, i) => {
             const nodes = techNodes.filter((n) => n.category === cat)
             const color = categoryColors[cat]
             return (
               <motion.div
                 key={cat}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ delay: i * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.06, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="hud-border"
                 style={{
                   backgroundColor: '#0D0D11',
-                  border: '1px solid rgba(255,255,255,0.04)',
+                  border: '1px solid rgba(255,255,255,0.07)',
                   padding: '1.5rem',
                   display: 'flex',
                   flexDirection: 'column',
@@ -128,14 +161,14 @@ export default function TechMatrix() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    borderBottom: '1px solid rgba(255,255,255,0.06)',
-                    paddingBottom: '0.5rem',
+                    borderBottom: '1px solid rgba(255,255,255,0.08)',
+                    paddingBottom: '0.6rem',
                   }}
                 >
                   <span
                     className="font-mono"
                     style={{
-                      fontSize: '0.65rem',
+                      fontSize: '0.75rem',
                       color: color,
                       letterSpacing: '0.12em',
                       fontWeight: 600,
@@ -145,7 +178,7 @@ export default function TechMatrix() {
                   </span>
                   <span
                     className="font-mono"
-                    style={{ fontSize: '0.5rem', color: 'rgba(255,255,255,0.2)' }}
+                    style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.5)' }}
                   >
                     SYS.NODE // 0{nodes.length}
                   </span>
@@ -158,18 +191,9 @@ export default function TechMatrix() {
                         display: 'flex',
                         alignItems: 'center',
                         gap: '0.5rem',
-                        padding: '6px 12px',
-                        border: '1px solid rgba(255,255,255,0.08)',
-                        backgroundColor: 'rgba(255,255,255,0.02)',
-                        transition: 'all 0.2s ease-in-out',
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.borderColor = color
-                        e.currentTarget.style.backgroundColor = color + '05'
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'
-                        e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.02)'
+                        padding: '7px 12px',
+                        border: '1px solid rgba(255,255,255,0.1)',
+                        backgroundColor: 'rgba(255,255,255,0.025)',
                       }}
                     >
                       <div
@@ -184,9 +208,9 @@ export default function TechMatrix() {
                       <span
                         className="font-mono"
                         style={{
-                          fontSize: '0.65rem',
+                          fontSize: '0.75rem',
                           color: '#F5F5F5',
-                          letterSpacing: '0.05em',
+                          letterSpacing: '0.03em',
                         }}
                       >
                         {node.label}
@@ -205,6 +229,11 @@ export default function TechMatrix() {
           display: grid;
           grid-template-columns: 1fr;
           gap: 1.25rem;
+        }
+        .tech-matrix-single {
+          display: grid;
+          grid-template-columns: 1fr;
+          max-width: 640px;
         }
 
         @media (min-width: 640px) {

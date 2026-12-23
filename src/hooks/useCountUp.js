@@ -8,7 +8,6 @@ export function useCountUp(target, duration = 2000, startOnMount = false) {
   useEffect(() => {
     if (!started) return
     let startTime = null
-    const startVal = 0
 
     const step = (timestamp) => {
       if (!startTime) startTime = timestamp
