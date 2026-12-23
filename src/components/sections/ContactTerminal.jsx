@@ -1,24 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import fullstackResumePdf from '../../assets/Anvikshik_Fullstack.pdf'
-import aiResumePdf from '../../assets/Anvikshik-AI.pdf'
 
 const EMAIL = 'anvikchauhan@gmail.com'
 
 const terminalLines = [
-  { text: '> initializing contact_node...', delay: 0, color: 'rgba(255,255,255,0.62)' },
-  { text: '─'.repeat(48), delay: 120, color: 'rgba(255,255,255,0.14)' },
-  { text: '> CONTACT VECTOR', delay: 220, color: '#D4C29D' },
-  { text: `  email: ${EMAIL}`, delay: 320, color: '#F5F5F5', link: `mailto:${EMAIL}`, copyValue: EMAIL },
-  { text: '  github: github.com/anvikshik', delay: 420, color: '#B58CFF', link: 'https://github.com/anvikshik' },
-  { text: '  linkedin: linkedin.com/in/anvikshik', delay: 520, color: '#7DE2FF', link: 'https://linkedin.com/in/anvikshik' },
-  { text: '  resume_fullstack: VIEW / DOWNLOAD (FULLSTACK)', delay: 620, color: '#72FFB2', link: fullstackResumePdf },
-  { text: '  resume_ai: VIEW / DOWNLOAD (AI & BACKEND)', delay: 700, color: '#72FFB2', link: aiResumePdf },
-  { text: '─'.repeat(48), delay: 780, color: 'rgba(255,255,255,0.14)' },
-  { text: '> STATUS', delay: 840, color: '#D4C29D' },
-  { text: '  availability: OPEN FOR ENGINEERING OPPORTUNITIES', delay: 920, color: '#72FFB2' },
-  { text: '  timezone: UTC+05:30 // JAIPUR, INDIA', delay: 1000, color: 'rgba(255,255,255,0.68)' },
-  { text: '─'.repeat(48), delay: 1080, color: 'rgba(255,255,255,0.14)' },
+  { text: '> CONTACT', delay: 0, color: '#D4C29D' },
+  { text: `  email: ${EMAIL}`, delay: 120, color: '#F5F5F5', link: `mailto:${EMAIL}`, copyValue: EMAIL },
+  { text: '  github: github.com/anvikshik', delay: 220, color: '#B58CFF', link: 'https://github.com/anvikshik' },
+  { text: '  linkedin: linkedin.com/in/anvikshik', delay: 320, color: '#7DE2FF', link: 'https://linkedin.com/in/anvikshik' },
+  { text: '─'.repeat(48), delay: 420, color: 'rgba(255,255,255,0.14)' },
+  { text: '> AVAILABILITY', delay: 500, color: '#D4C29D' },
+  { text: '  status: OPEN FOR ENGINEERING OPPORTUNITIES', delay: 600, color: '#72FFB2' },
+  { text: '─'.repeat(48), delay: 680, color: 'rgba(255,255,255,0.14)' },
 ]
 
 function TerminalLine({ line, started }) {
@@ -142,7 +135,7 @@ export default function ContactTerminal() {
             className="section-label"
             style={{ marginBottom: '1rem' }}
           >
-            COMMUNICATION NODE
+            GET IN TOUCH
           </motion.div>
 
           <motion.h2
@@ -158,10 +151,7 @@ export default function ContactTerminal() {
               lineHeight: 1,
             }}
           >
-            CONTACT<br />
-            <span style={{ color: 'transparent', WebkitTextStroke: '1px rgba(245,245,245,0.38)' }}>
-              TERMINAL
-            </span>
+            CONTACT
           </motion.h2>
         </div>
 
@@ -211,14 +201,14 @@ export default function ContactTerminal() {
               letterSpacing: '0.08em',
               marginLeft: 8,
             }}>
-              PROFILE:// ANVIKSHIK PRATAP SINGH CHAUHAN
+              ANVIKSHIK PRATAP SINGH CHAUHAN
             </span>
           </div>
 
           {/* Terminal body */}
           <div
             ref={ref}
-            style={{ padding: '24px 24px 28px', minHeight: 300, position: 'relative', zIndex: 1 }}
+            style={{ padding: '24px 24px 28px', minHeight: 240, position: 'relative', zIndex: 1 }}
           >
             {terminalLines.map((line, i) => (
               <TerminalLine key={i} line={line} started={inView} />
@@ -241,7 +231,7 @@ export default function ContactTerminal() {
           </div>
         </motion.div>
 
-        {/* Bottom coordinate */}
+        {/* Bottom footer */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -249,7 +239,7 @@ export default function ContactTerminal() {
           transition={{ delay: 0.3 }}
           style={{ marginTop: '3rem', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}
         >
-          <span className="text-mono-label">SOFTWARE ENGINEER // FRONTEND-BACKEND-INFRA</span>
+          <span className="text-mono-label">SOFTWARE ENGINEER // AI · FULLSTACK · BACKEND · INFRA</span>
           <div style={{ flex: 1, minWidth: 40, height: 1, background: 'linear-gradient(90deg, rgba(255,255,255,0.1), transparent)' }} />
           <span className="text-mono-label">© 2026 ANVIKSHIK PRATAP SINGH CHAUHAN</span>
         </motion.div>

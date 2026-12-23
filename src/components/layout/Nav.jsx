@@ -77,28 +77,27 @@ export default function Nav() {
         <div className="site-container" style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         }}>
-          {/* Left: Identity */}
+          {/* Left: Typography Wordmark */}
           <a
             href="#hero"
             onClick={(e) => {
               e.preventDefault()
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
-            style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', textDecoration: 'none' }}
+            className="font-grotesk"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'baseline',
+              gap: '2px',
+              textDecoration: 'none',
+              fontSize: '1.05rem',
+              fontWeight: 700,
+              letterSpacing: '-0.03em',
+              color: '#F5F5F5',
+            }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <div style={{
-                width: 6, height: 6, borderRadius: '50%', backgroundColor: '#72FFB2',
-                animation: 'status-pulse 2s ease-in-out infinite',
-              }} />
-              <span className="text-mono-label" style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.75)' }}>
-                SYS:ONLINE
-              </span>
-            </div>
-            <div style={{ width: 1, height: 14, backgroundColor: 'rgba(255,255,255,0.12)' }} />
-            <span className="font-mono" style={{ fontSize: '0.75rem', color: '#D4C29D', letterSpacing: '0.08em' }}>
-              APSC-001
-            </span>
+            <span>ANVIKSHIK</span>
+            <span style={{ color: '#D4C29D' }}>.</span>
           </a>
 
           {/* Desktop nav inline */}

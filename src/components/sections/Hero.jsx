@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import OrbitalSystem from '../orbital/OrbitalSystem'
-import resumePdf from '../../assets/Anvikshik_Fullstack.pdf'
 
 const heroWords = ['ANVIKSHIK']
 
@@ -145,63 +144,42 @@ export default function Hero() {
               ))}
             </motion.div>
 
-            {/* CTA Buttons */}
+            {/* CTA Button */}
             <motion.div
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.95, duration: 0.7 }}
               style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}
             >
-              {[
-                { label: 'INITIATE CONTACT', target: 'contact', primary: true },
-                { label: 'VIEW RESUME', target: 'resume', primary: false },
-              ].map(({ label, target, primary }) => {
-                const isResume = target === 'resume'
-                return (
-                  <a
-                    key={label}
-                    href={isResume ? resumePdf : `#${target}`}
-                    target={isResume ? '_blank' : undefined}
-                    rel={isResume ? 'noopener noreferrer' : undefined}
-                    onClick={!isResume ? (e) => {
-                      e.preventDefault()
-                      document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' })
-                    } : undefined}
-                    style={{
-                      display: 'inline-block',
-                      textDecoration: 'none',
-                      padding: '12px 24px',
-                      background: primary ? 'rgba(212,194,157,0.14)' : 'rgba(255,255,255,0.02)',
-                      border: primary ? '1px solid rgba(212,194,157,0.55)' : '1px solid rgba(255,255,255,0.18)',
-                      color: primary ? '#D4C29D' : 'rgba(255,255,255,0.78)',
-                      fontFamily: 'IBM Plex Mono', fontSize: '0.75rem',
-                      letterSpacing: '0.1em', cursor: 'pointer',
-                      transition: 'all 0.25s ease',
-                    }}
-                    onMouseEnter={e => {
-                      e.currentTarget.style.background = primary ? 'rgba(212,194,157,0.24)' : 'rgba(255,255,255,0.06)'
-                      e.currentTarget.style.borderColor = primary ? 'rgba(212,194,157,0.85)' : 'rgba(255,255,255,0.35)'
-                      e.currentTarget.style.color = primary ? '#EFE4CE' : '#F5F5F5'
-                    }}
-                    onMouseLeave={e => {
-                      e.currentTarget.style.background = primary ? 'rgba(212,194,157,0.14)' : 'rgba(255,255,255,0.02)'
-                      e.currentTarget.style.borderColor = primary ? 'rgba(212,194,157,0.55)' : 'rgba(255,255,255,0.18)'
-                      e.currentTarget.style.color = primary ? '#D4C29D' : 'rgba(255,255,255,0.78)'
-                    }}
-                  >
-                    {label}
-                  </a>
-                )
-              })}
-            </motion.div>
-
-            {/* Coordinate */}
-            <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              transition={{ delay: 1.15, duration: 0.8 }}
-              style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}
-            >
-              <span className="text-mono-label">26.915° N, 75.820° E // JAIPUR, INDIA</span>
-              <span className="text-mono-label">// UTC+5:30</span>
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault()
+                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+                }}
+                style={{
+                  display: 'inline-block',
+                  textDecoration: 'none',
+                  padding: '12px 26px',
+                  background: 'rgba(212,194,157,0.14)',
+                  border: '1px solid rgba(212,194,157,0.55)',
+                  color: '#D4C29D',
+                  fontFamily: 'IBM Plex Mono', fontSize: '0.78rem',
+                  letterSpacing: '0.1em', cursor: 'pointer',
+                  transition: 'all 0.25s ease',
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = 'rgba(212,194,157,0.24)'
+                  e.currentTarget.style.borderColor = 'rgba(212,194,157,0.85)'
+                  e.currentTarget.style.color = '#EFE4CE'
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = 'rgba(212,194,157,0.14)'
+                  e.currentTarget.style.borderColor = 'rgba(212,194,157,0.55)'
+                  e.currentTarget.style.color = '#D4C29D'
+                }}
+              >
+                GET IN TOUCH
+              </a>
             </motion.div>
           </div>
 

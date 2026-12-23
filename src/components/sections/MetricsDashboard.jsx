@@ -6,46 +6,46 @@ const metrics = [
   {
     value: 3,
     suffix: 'M+',
-    unit: 'REQ / DAY',
-    label: 'Daily Throughput',
-    description: 'Scalable Node.js ordering services compressing 3-hour reconciliation into 90s checkout',
+    unit: 'DAILY REQUESTS',
+    label: 'Business-Critical Scale',
+    description: 'Scaled ordering & checkout workflows to 3M+ req/day, turning 3-hour manual reconciliation into 90s',
     color: '#7DE2FF',
     accent: 'rgba(125,226,255,0.12)',
     borderGlow: 'rgba(125,226,255,0.3)',
-    id: 'daily-throughput',
+    id: 'order-scale',
+  },
+  {
+    value: 60,
+    suffix: '%',
+    unit: 'FEWER REDUNDANT CALLS',
+    label: 'Product Responsiveness',
+    description: 'Collapsed multi-hour clinical booking to 2 min and cut redundant API calls via TanStack Query & Redux',
+    color: '#72FFB2',
+    accent: 'rgba(114,255,178,0.12)',
+    borderGlow: 'rgba(114,255,178,0.3)',
+    id: 'product-ux',
   },
   {
     value: 35,
     suffix: '%',
-    unit: 'REDUCTION',
-    label: 'P95 Latency',
-    description: 'Tail latency optimization through Redis caching, query telemetry, and indexing',
-    color: '#72FFB2',
-    accent: 'rgba(114,255,178,0.12)',
-    borderGlow: 'rgba(114,255,178,0.3)',
-    id: 'p95-latency',
-  },
-  {
-    value: 45,
-    suffix: '%',
-    unit: 'REDUCTION',
-    label: 'DB CPU Usage',
-    description: 'Database CPU reduction via query re-architecture, indexing, and connection pooling',
+    unit: 'LOWER P95 LATENCY',
+    label: 'Infrastructure Efficiency',
+    description: 'Cut P95 tail latency 35% and DB CPU 45% under peak load via Redis caching and query telemetry',
     color: '#D4C29D',
     accent: 'rgba(212,194,157,0.12)',
     borderGlow: 'rgba(212,194,157,0.3)',
-    id: 'db-cpu',
+    id: 'infra-efficiency',
   },
   {
-    value: 65,
-    suffix: '%',
-    unit: 'REDUCTION',
-    label: 'Docker Image Size',
-    description: 'Multi-stage Docker builds and layer caching saving ~6 minutes per deployment',
+    value: 25,
+    suffix: '%+',
+    unit: 'FASTER DELIVERY',
+    label: 'Engineering Velocity',
+    description: 'Accelerated squad shipping 25%+ with internal SDKs and 65% smaller Docker builds (~6 min saved/deploy)',
     color: '#B58CFF',
     accent: 'rgba(181,140,255,0.12)',
     borderGlow: 'rgba(181,140,255,0.3)',
-    id: 'docker-size',
+    id: 'delivery-velocity',
   },
 ]
 
@@ -211,7 +211,7 @@ export default function MetricsDashboard() {
             className="section-label"
             style={{ marginBottom: '1rem' }}
           >
-            PERFORMANCE TELEMETRY
+            PRODUCT &amp; SYSTEM IMPACT
           </motion.div>
 
           <div
@@ -227,9 +227,9 @@ export default function MetricsDashboard() {
                 lineHeight: 1,
               }}
             >
-              SYSTEM<br />
+              MEASURED<br />
               <span style={{ color: 'transparent', WebkitTextStroke: '1px rgba(245,245,245,0.38)' }}>
-                METRICS
+                IMPACT
               </span>
             </h2>
             <span className="font-mono" style={{
@@ -237,7 +237,7 @@ export default function MetricsDashboard() {
               color: 'rgba(255,255,255,0.5)',
               letterSpacing: '0.1em',
             }}>
-              PRODUCTION // VERIFIED
+              BUSINESS &amp; SYSTEMS // VERIFIED
             </span>
           </div>
         </div>

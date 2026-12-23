@@ -3,37 +3,125 @@ import { motion, useInView } from 'framer-motion'
 
 const experiences = [
   {
-    id: 'EXP-001',
+    id: '01',
     company: 'Truworth Wellness',
     role: 'Software Engineer',
     period: 'Feb 2023 — Present',
-    status: 'ACTIVE',
-    systemClass: 'PRODUCTION',
-    location: 'Jaipur, India',
+    isCurrent: true,
     achievements: [
-      { code: 'AI-01', text: 'Built automated AI health report parsing & human-in-the-loop verification UI using LLM structured JSON outputs and schema validation, eliminating manual data entry' },
-      { code: 'AI-02', text: 'Architected a 6-stage LLM document adjudication engine processing multi-page medical bills, prescriptions, and lab reports into strict JSON outputs for line-item extraction, policy mapping, Rx reconciliation, and duplicate detection' },
-      { code: 'SCALE-03', text: 'Spearheaded ordering workflows with scalable Node.js services handling 3M+ requests/day, compressing a 3-hour manual reconciliation into a 90-second checkout' },
-      { code: 'UI-04', text: 'Engineered modular Next.js/TypeScript enterprise health-check interfaces collapsing multi-hour scheduling into a 2-minute booking journey while accelerating squad delivery by 25%' },
-      { code: 'DATA-05', text: 'Led database re-architecture around query telemetry; deployed Redis caching and indexing to cut P95 latency by 35% and DB CPU utilization by 45%' },
-      { code: 'STATE-06', text: 'Standardized TanStack Query, Redux caching, and reusable internal SDKs/API contracts, cutting redundant requests by 60% and accelerating feature timelines by 25%+' },
-      { code: 'SEC-07', text: 'Fortified platform security with JWT auth, Redis rate-limiting, IP throttling, and RBAC routes, plus Datadog, Sentry, and ELK observability slashing incident debugging from hours to 5 minutes' },
-      { code: 'INT-08', text: 'Integrated 3+ third-party lab systems via REST APIs, webhooks, and NATS async events; optimized multi-stage Docker builds cutting image size by 65% (~6 min saved per deployment)' },
+      {
+        code: 'AI-01',
+        parts: [
+          'Built automated AI health report parsing & human-in-the-loop verification UI using LLM structured JSON outputs and schema validation, ',
+          { bold: 'eliminating manual data entry' },
+          '.',
+        ],
+      },
+      {
+        code: 'AI-02',
+        parts: [
+          'Architected a ',
+          { bold: '6-stage LLM document adjudication engine' },
+          ' processing multi-page medical bills, prescriptions, and lab reports into strict JSON outputs for line-item extraction, policy mapping, Rx reconciliation, and duplicate detection.',
+        ],
+      },
+      {
+        code: 'SCALE-03',
+        parts: [
+          'Spearheaded ordering workflows with scalable Node.js services handling ',
+          { bold: '3M+ requests/day' },
+          ', compressing a ',
+          { bold: '3-hour manual reconciliation into a 90-second checkout' },
+          '.',
+        ],
+      },
+      {
+        code: 'UI-04',
+        parts: [
+          'Engineered modular Next.js/TypeScript enterprise health-check interfaces collapsing multi-hour scheduling into a ',
+          { bold: '2-minute booking journey' },
+          ' while ',
+          { bold: 'accelerating squad delivery by 25%' },
+          '.',
+        ],
+      },
+      {
+        code: 'DATA-05',
+        parts: [
+          'Led database re-architecture around query telemetry; deployed Redis caching and indexing to ',
+          { bold: 'cut P95 latency by 35% and DB CPU utilization by 45%' },
+          '.',
+        ],
+      },
+      {
+        code: 'STATE-06',
+        parts: [
+          'Standardized TanStack Query, Redux caching, and reusable internal SDKs/API contracts, ',
+          { bold: 'cutting redundant requests by 60%' },
+          ' and ',
+          { bold: 'accelerating feature timelines by 25%+' },
+          '.',
+        ],
+      },
+      {
+        code: 'SEC-07',
+        parts: [
+          'Fortified platform security with JWT auth, Redis rate-limiting, IP throttling, and RBAC routes, plus Datadog, Sentry, and ELK observability ',
+          { bold: 'slashing incident debugging from hours to 5 minutes' },
+          '.',
+        ],
+      },
+      {
+        code: 'INT-08',
+        parts: [
+          'Integrated ',
+          { bold: '3+ third-party lab systems' },
+          ' via REST APIs, webhooks, and NATS async events; optimized multi-stage Docker builds ',
+          { bold: 'cutting image size by 65% (~6 min saved per deployment)' },
+          '.',
+        ],
+      },
     ],
   },
   {
-    id: 'EXP-002',
+    id: '02',
     company: 'Formidium',
     role: 'Software Engineer',
     period: 'Jul 2022 — Jan 2023',
-    status: 'ARCHIVED',
-    systemClass: 'ENTERPRISE',
-    location: 'Jaipur, India',
+    isCurrent: false,
     achievements: [
-      { code: 'MIGR-01', text: 'Orchestrated a cross-functional migration transitioning 1,000+ financial auditors from 20+ legacy tools via a React.js/Node.js portal with schema validation and data integrity checks' },
-      { code: 'PERF-02', text: 'Accelerated average dashboard rendering by 2.1s–3.1s (down to 1.3s) by profiling network payloads and leading cross-squad architectural reviews' },
-      { code: 'UI-03', text: 'Slashed data-heavy view latency by 31% through a targeted code-splitting strategy that resolved severe client-side execution lags' },
-      { code: 'AUTH-04', text: 'Championed identity governance, streamlining enterprise onboarding for 100+ users through secure authentication and RBAC in collaboration with DevOps and Security' },
+      {
+        code: 'MIGR-01',
+        parts: [
+          'Orchestrated a cross-functional migration transitioning ',
+          { bold: '1,000+ financial auditors from 20+ legacy tools' },
+          ' via a React.js/Node.js portal with schema validation and data integrity checks.',
+        ],
+      },
+      {
+        code: 'PERF-02',
+        parts: [
+          'Accelerated average dashboard rendering by ',
+          { bold: '2.1s–3.1s (down to 1.3s)' },
+          ' by profiling network payloads and leading cross-squad architectural reviews.',
+        ],
+      },
+      {
+        code: 'UI-03',
+        parts: [
+          'Slashed data-heavy view latency by ',
+          { bold: '31%' },
+          ' through a targeted code-splitting strategy that resolved severe client-side execution lags.',
+        ],
+      },
+      {
+        code: 'AUTH-04',
+        parts: [
+          'Championed identity governance, streamlining enterprise onboarding for ',
+          { bold: '100+ users' },
+          ' through secure authentication and RBAC in collaboration with DevOps and Security.',
+        ],
+      },
     ],
   },
 ]
@@ -53,17 +141,16 @@ function ExperienceEntry({ exp, index }) {
     >
       {/* Timeline dot */}
       <div style={{
-        position: 'absolute', left: 0, top: 4,
+        position: 'absolute', left: 0, top: 6,
         width: 10, height: 10,
-        border: `1px solid ${exp.status === 'ACTIVE' ? '#72FFB2' : 'rgba(255,255,255,0.2)'}`,
+        border: `1px solid ${exp.isCurrent ? '#72FFB2' : 'rgba(255,255,255,0.25)'}`,
         borderRadius: '50%',
-        backgroundColor: exp.status === 'ACTIVE' ? 'rgba(114,255,178,0.15)' : 'transparent',
+        backgroundColor: exp.isCurrent ? 'rgba(114,255,178,0.15)' : 'transparent',
       }}>
-        {exp.status === 'ACTIVE' && (
+        {exp.isCurrent && (
           <div style={{
             position: 'absolute', inset: 2, borderRadius: '50%',
             backgroundColor: '#72FFB2',
-            animation: 'status-pulse 2s ease-in-out infinite',
           }} />
         )}
       </div>
@@ -94,23 +181,14 @@ function ExperienceEntry({ exp, index }) {
           gap: '1rem', marginBottom: '1rem',
         }}>
           <div>
-            {/* Mission ID + status */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
-              <span className="font-mono" style={{
-                fontSize: '0.7rem', letterSpacing: '0.12em', color: 'rgba(255,255,255,0.6)',
-              }}>
-                EXPERIENCE LOG // {exp.id}
-              </span>
-              <span style={{
-                fontFamily: 'IBM Plex Mono', fontSize: '0.68rem',
-                padding: '2px 8px',
-                border: `1px solid ${exp.status === 'ACTIVE' ? 'rgba(114,255,178,0.4)' : 'rgba(255,255,255,0.2)'}`,
-                color: exp.status === 'ACTIVE' ? '#72FFB2' : 'rgba(255,255,255,0.65)',
-                letterSpacing: '0.1em',
-              }}>
-                {exp.status}
-              </span>
-            </div>
+            <span className="font-mono" style={{
+              display: 'block',
+              fontSize: '0.68rem', letterSpacing: '0.12em',
+              color: 'rgba(255,255,255,0.52)',
+              marginBottom: '0.4rem',
+            }}>
+              ROLE // {exp.id}
+            </span>
 
             {/* Company */}
             <h3 className="font-grotesk" style={{
@@ -125,16 +203,10 @@ function ExperienceEntry({ exp, index }) {
             </p>
           </div>
 
-          {/* Meta right */}
+          {/* Period right */}
           <div className="exp-meta">
-            <div className="font-mono" style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.72)', letterSpacing: '0.05em', marginBottom: 4 }}>
+            <div className="font-mono" style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.75)', letterSpacing: '0.05em' }}>
               {exp.period}
-            </div>
-            <div className="font-mono" style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.52)', letterSpacing: '0.08em', marginBottom: 2 }}>
-              CLASS: {exp.systemClass}
-            </div>
-            <div className="font-mono" style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.52)', letterSpacing: '0.08em' }}>
-              {exp.location}
             </div>
           </div>
         </div>
@@ -146,7 +218,7 @@ function ExperienceEntry({ exp, index }) {
           marginBottom: expanded ? 20 : 0,
         }} />
 
-        {/* Expandable log entries */}
+        {/* Expandable highlights */}
         <motion.div
           initial={false}
           animate={{ height: expanded ? 'auto' : 0, opacity: expanded ? 1 : 0 }}
@@ -170,9 +242,13 @@ function ExperienceEntry({ exp, index }) {
                   [{item.code}]
                 </span>
                 <span className="font-inter" style={{
-                  fontSize: '0.88rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.6,
+                  fontSize: '0.9rem', color: 'rgba(255,255,255,0.78)', lineHeight: 1.65,
                 }}>
-                  {item.text}
+                  {item.parts.map((part, pi) =>
+                    typeof part === 'string'
+                      ? part
+                      : <strong key={pi} style={{ color: '#F5F5F5', fontWeight: 600 }}>{part.bold}</strong>
+                  )}
                 </span>
               </motion.div>
             ))}
@@ -193,7 +269,7 @@ function ExperienceEntry({ exp, index }) {
         >
           <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.08)' }} />
           <span className="font-mono" style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.6)', letterSpacing: '0.1em' }}>
-            {expanded ? 'COLLAPSE LOG ↑' : `VIEW ${exp.achievements.length} ENTRIES ↓`}
+            {expanded ? 'HIDE DETAILS ↑' : `SHOW ${exp.achievements.length} HIGHLIGHTS ↓`}
           </span>
           <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.08)' }} />
         </button>
@@ -224,7 +300,7 @@ export default function ExperienceArchive() {
             className="section-label"
             style={{ marginBottom: '1rem' }}
           >
-            EXPERIENCE
+            CAREER
           </motion.div>
 
           <motion.h2
@@ -238,9 +314,9 @@ export default function ExperienceArchive() {
               color: '#F5F5F5', lineHeight: 1, marginBottom: '0.75rem',
             }}
           >
-            EXPERIENCE<br />
+            WORK<br />
             <span style={{ color: 'transparent', WebkitTextStroke: '1px rgba(245,245,245,0.38)' }}>
-              LOGS
+              EXPERIENCE
             </span>
           </motion.h2>
 
@@ -251,7 +327,7 @@ export default function ExperienceArchive() {
             className="font-mono"
             style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.55)', letterSpacing: '0.1em' }}
           >
-            PRODUCTION // ENGINEERING RECORDS
+            PRODUCT &amp; SYSTEMS ENGINEERING
           </motion.p>
         </div>
 
@@ -309,9 +385,6 @@ export default function ExperienceArchive() {
           <div className="exp-meta">
             <div className="font-mono" style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.72)' }}>
               Jul 2018 — Jun 2022
-            </div>
-            <div className="font-mono" style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.52)' }}>
-              Jaipur, India
             </div>
           </div>
         </motion.div>

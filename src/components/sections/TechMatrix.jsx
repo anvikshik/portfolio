@@ -186,9 +186,9 @@ export default function TechMatrix() {
                   </span>
                   <span
                     className="font-mono"
-                    style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.5)' }}
+                    style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.48)' }}
                   >
-                    SYS.NODE // 0{nodes.length}
+                    {nodes.length} SKILLS
                   </span>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
