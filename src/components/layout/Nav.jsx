@@ -167,7 +167,8 @@ export default function Nav() {
           animate={{ opacity: 1, y: 0 }}
           style={{
             position: 'fixed', top: '54px', left: 0, right: 0, zIndex: 49,
-            backgroundColor: 'rgba(9,9,11,0.98)',
+            backgroundColor: '#09090B',
+            backdropFilter: 'blur(12px)',
             borderBottom: '1px solid rgba(255,255,255,0.08)',
             padding: '1.25rem 0',
           }}

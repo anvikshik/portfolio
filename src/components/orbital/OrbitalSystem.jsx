@@ -225,14 +225,6 @@ export default function OrbitalSystem() {
         <line x1={300} y1={292} x2={300} y2={308} stroke="rgba(212,194,157,0.5)" strokeWidth={0.8} />
 
         {/* ─── TELEMETRY LABELS ─── */}
-        {/* Coordinate labels */}
-        <text x={62} y={148} fill="rgba(255,255,255,0.35)" fontSize={6.5} fontFamily="IBM Plex Mono">
-          LAT: 26.9°N
-        </text>
-        <text x={62} y={158} fill="rgba(255,255,255,0.35)" fontSize={6.5} fontFamily="IBM Plex Mono">
-          LON: 75.8°E
-        </text>
-
         <text x={410} y={148} fill="rgba(255,255,255,0.35)" fontSize={6.5} fontFamily="IBM Plex Mono" textAnchor="end">
           ALT: 550KM
         </text>

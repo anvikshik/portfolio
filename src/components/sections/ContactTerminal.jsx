@@ -8,10 +8,10 @@ const terminalLines = [
   { text: `  email: ${EMAIL}`, delay: 120, color: '#F5F5F5', link: `mailto:${EMAIL}`, copyValue: EMAIL },
   { text: '  github: github.com/anvikshik', delay: 220, color: '#B58CFF', link: 'https://github.com/anvikshik' },
   { text: '  linkedin: linkedin.com/in/anvikshik', delay: 320, color: '#7DE2FF', link: 'https://linkedin.com/in/anvikshik' },
-  { text: '─'.repeat(48), delay: 420, color: 'rgba(255,255,255,0.14)' },
+  { type: 'divider', delay: 420 },
   { text: '> AVAILABILITY', delay: 500, color: '#D4C29D' },
   { text: '  status: OPEN FOR ENGINEERING OPPORTUNITIES', delay: 600, color: '#72FFB2' },
-  { text: '─'.repeat(48), delay: 680, color: 'rgba(255,255,255,0.14)' },
+  { type: 'divider', delay: 680 },
 ]
 
 function TerminalLine({ line, started }) {
@@ -25,6 +25,17 @@ function TerminalLine({ line, started }) {
   }, [started, line.delay])
 
   if (!visible) return null
+
+  if (line.type === 'divider') {
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.25 }}
+        style={{ height: 1, backgroundColor: 'rgba(255,255,255,0.1)', margin: '8px 0' }}
+      />
+    )
+  }
 
   const handleCopy = async (e) => {
     e.preventDefault()
