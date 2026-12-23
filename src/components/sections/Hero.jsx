@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import OrbitalSystem from '../orbital/OrbitalSystem'
-import resumePdf from '../../assets/Anvikshik_Resume.pdf'
+import resumePdf from '../../assets/Anvikshik_Fullstack.pdf'
 
 const heroWords = ['ANVIKSHIK']
 
@@ -75,7 +75,7 @@ export default function Hero() {
             >
               <div className="section-label"><span>PROFILE</span></div>
               <span className="font-mono" style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.55)' }}>
-                // v1.0.0
+                // 4+ YRS EXP
               </span>
             </motion.div>
 
@@ -108,7 +108,7 @@ export default function Hero() {
                 fontSize: '0.8rem', letterSpacing: '0.12em',
                 color: '#D4C29D', marginBottom: '1rem', textTransform: 'uppercase',
               }}>
-                Full Stack Engineer / Backend Systems Engineer
+                Full Stack / Backend &amp; AI Systems Engineer
               </p>
             </motion.div>
 
@@ -119,11 +119,11 @@ export default function Hero() {
               className="font-inter"
               style={{
                 fontSize: '0.98rem', lineHeight: 1.7,
-                color: 'rgba(255,255,255,0.72)',
-                maxWidth: 500, marginBottom: '1.5rem',
+                color: 'rgba(255,255,255,0.74)',
+                maxWidth: 520, marginBottom: '1.5rem',
               }}
             >
-              Building low-latency Node.js &amp; gRPC microservices, Kafka event pipelines, and resilient cloud infrastructure for healthcare and enterprise platforms.
+              4+ years building healthcare and financial platforms — from scalable Node.js &amp; gRPC microservices (3M+ req/day) and Next.js/TypeScript interfaces to multi-stage LLM document pipelines.
             </motion.p>
 
             {/* Tag pills */}
@@ -132,7 +132,7 @@ export default function Hero() {
               transition={{ delay: 0.8, duration: 0.7 }}
               style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '2rem' }}
             >
-              {['DISTRIBUTED SYSTEMS', 'SYSTEM DESIGN', 'MICROSERVICES', 'CLOUD'].map((tag) => (
+              {['DISTRIBUTED SYSTEMS', 'AI / LLM PIPELINES', 'FULL STACK', 'CLOUD & OBSERVABILITY'].map((tag) => (
                 <span key={tag} className="font-mono" style={{
                   fontSize: '0.68rem', letterSpacing: '0.1em',
                   padding: '5px 10px',

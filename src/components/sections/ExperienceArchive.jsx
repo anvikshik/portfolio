@@ -4,21 +4,21 @@ import { motion, useInView } from 'framer-motion'
 const experiences = [
   {
     id: 'EXP-001',
-    company: 'Truworth Health Technologies',
+    company: 'Truworth Wellness',
     role: 'Software Engineer',
     period: 'Feb 2023 — Present',
     status: 'ACTIVE',
     systemClass: 'PRODUCTION',
     location: 'Jaipur, India',
     achievements: [
-      { code: 'MSVC-01', text: 'Architected Node.js microservices handling 250+ concurrent RPS with horizontal scaling' },
-      { code: 'CACHE-02', text: 'Reduced P95 latency by 35% via query restructuring, caching layers, and async optimizations' },
-      { code: 'SQL-03', text: 'Cut DB CPU usage 45% through index optimization, connection pooling, and read replicas' },
-      { code: 'AUTH-04', text: 'Implemented JWT authentication + rate limiting security systems at API gateway level' },
-      { code: 'gRPC-05', text: 'Migrated REST to gRPC, achieving 40% reduction in inter-service communication overhead' },
-      { code: 'KAFKA-06', text: 'Integrated Kafka event pipelines for async processing with guaranteed message delivery' },
-      { code: 'DOCK-07', text: 'Reduced Docker image size by 65% via multi-stage builds and layer optimization' },
-      { code: 'CICD-08', text: 'Improved CI/CD pipeline delivery speed via automated testing and parallel build stages' },
+      { code: 'AI-01', text: 'Built automated AI health report parsing & human-in-the-loop verification UI using LLM structured JSON outputs and schema validation, eliminating manual data entry' },
+      { code: 'AI-02', text: 'Architected a 6-stage LLM document adjudication engine processing multi-page medical bills, prescriptions, and lab reports into strict JSON outputs for line-item extraction, policy mapping, Rx reconciliation, and duplicate detection' },
+      { code: 'SCALE-03', text: 'Spearheaded ordering workflows with scalable Node.js services handling 3M+ requests/day, compressing a 3-hour manual reconciliation into a 90-second checkout' },
+      { code: 'UI-04', text: 'Engineered modular Next.js/TypeScript enterprise health-check interfaces collapsing multi-hour scheduling into a 2-minute booking journey while accelerating squad delivery by 25%' },
+      { code: 'DATA-05', text: 'Led database re-architecture around query telemetry; deployed Redis caching and indexing to cut P95 latency by 35% and DB CPU utilization by 45%' },
+      { code: 'STATE-06', text: 'Standardized TanStack Query, Redux caching, and reusable internal SDKs/API contracts, cutting redundant requests by 60% and accelerating feature timelines by 25%+' },
+      { code: 'SEC-07', text: 'Fortified platform security with JWT auth, Redis rate-limiting, IP throttling, and RBAC routes, plus Datadog, Sentry, and ELK observability slashing incident debugging from hours to 5 minutes' },
+      { code: 'INT-08', text: 'Integrated 3+ third-party lab systems via REST APIs, webhooks, and NATS async events; optimized multi-stage Docker builds cutting image size by 65% (~6 min saved per deployment)' },
     ],
   },
   {
@@ -30,11 +30,10 @@ const experiences = [
     systemClass: 'ENTERPRISE',
     location: 'Jaipur, India',
     achievements: [
-      { code: 'MSVC-01', text: 'Built backend microservices for large-scale financial data processing platform' },
-      { code: 'MIGR-02', text: 'Replaced 20+ legacy monolithic systems with modular, maintainable microservice architecture' },
-      { code: 'PERF-03', text: 'Reduced dashboard load time from 4.2s to 2.9s — 31% improvement in user-facing performance' },
-      { code: 'AUTH-04', text: 'Implemented OAuth 2.0 + RBAC systems for enterprise multi-tenant access control' },
-      { code: 'REFACT-05', text: 'Modernized backend architecture from Express.js monolith to service-oriented architecture' },
+      { code: 'MIGR-01', text: 'Orchestrated a cross-functional migration transitioning 1,000+ financial auditors from 20+ legacy tools via a React.js/Node.js portal with schema validation and data integrity checks' },
+      { code: 'PERF-02', text: 'Accelerated average dashboard rendering by 2.1s–3.1s (down to 1.3s) by profiling network payloads and leading cross-squad architectural reviews' },
+      { code: 'UI-03', text: 'Slashed data-heavy view latency by 31% through a targeted code-splitting strategy that resolved severe client-side execution lags' },
+      { code: 'AUTH-04', text: 'Championed identity governance, streamlining enterprise onboarding for 100+ users through secure authentication and RBAC in collaboration with DevOps and Security' },
     ],
   },
 ]
@@ -277,6 +276,45 @@ export default function ExperienceArchive() {
             ))}
           </div>
         </div>
+
+        {/* Education */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          style={{
+            marginTop: '2.5rem',
+            padding: '20px 24px',
+            background: '#111114',
+            border: '1px solid rgba(255,255,255,0.08)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1rem',
+          }}
+        >
+          <div>
+            <div className="font-mono" style={{ fontSize: '0.68rem', color: 'rgba(125,226,255,0.8)', letterSpacing: '0.1em', marginBottom: 4 }}>
+              EDUCATION // B.TECH CSE
+            </div>
+            <div className="font-grotesk" style={{ fontSize: '1.15rem', fontWeight: 700, color: '#F5F5F5' }}>
+              JECRC University
+            </div>
+            <div className="font-inter" style={{ fontSize: '0.88rem', color: '#D4C29D' }}>
+              Bachelors of Technology in Computer Science Engineering
+            </div>
+          </div>
+          <div className="exp-meta">
+            <div className="font-mono" style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.72)' }}>
+              Jul 2018 — Jun 2022
+            </div>
+            <div className="font-mono" style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.52)' }}>
+              Jaipur, India
+            </div>
+          </div>
+        </motion.div>
       </div>
 
       <style>{`

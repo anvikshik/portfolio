@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import resumePdf from '../../assets/Anvikshik_Resume.pdf'
+import fullstackResumePdf from '../../assets/Anvikshik_Fullstack.pdf'
+import aiResumePdf from '../../assets/Anvikshik-AI.pdf'
 
 const EMAIL = 'anvikchauhan@gmail.com'
 
@@ -11,10 +12,11 @@ const terminalLines = [
   { text: `  email: ${EMAIL}`, delay: 320, color: '#F5F5F5', link: `mailto:${EMAIL}`, copyValue: EMAIL },
   { text: '  github: github.com/anvikshik', delay: 420, color: '#B58CFF', link: 'https://github.com/anvikshik' },
   { text: '  linkedin: linkedin.com/in/anvikshik', delay: 520, color: '#7DE2FF', link: 'https://linkedin.com/in/anvikshik' },
-  { text: '  resume: VIEW / DOWNLOAD RESUME', delay: 620, color: '#72FFB2', link: resumePdf },
-  { text: '─'.repeat(48), delay: 720, color: 'rgba(255,255,255,0.14)' },
-  { text: '> STATUS', delay: 800, color: '#D4C29D' },
-  { text: '  availability: OPEN FOR ENGINEERING OPPORTUNITIES', delay: 900, color: '#72FFB2' },
+  { text: '  resume_fullstack: VIEW / DOWNLOAD (FULLSTACK)', delay: 620, color: '#72FFB2', link: fullstackResumePdf },
+  { text: '  resume_ai: VIEW / DOWNLOAD (AI & BACKEND)', delay: 700, color: '#72FFB2', link: aiResumePdf },
+  { text: '─'.repeat(48), delay: 780, color: 'rgba(255,255,255,0.14)' },
+  { text: '> STATUS', delay: 840, color: '#D4C29D' },
+  { text: '  availability: OPEN FOR ENGINEERING OPPORTUNITIES', delay: 920, color: '#72FFB2' },
   { text: '  timezone: UTC+05:30 // JAIPUR, INDIA', delay: 1000, color: 'rgba(255,255,255,0.68)' },
   { text: '─'.repeat(48), delay: 1080, color: 'rgba(255,255,255,0.14)' },
 ]
